@@ -54,6 +54,7 @@ jobs:
             *) version="$base-mount.$GITHUB_RUN_NUMBER" ;;
           esac
           echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "upstream=$base" >> "$GITHUB_OUTPUT"
           echo "Releasing $version (upstream $base)"
 
       - name: Build
@@ -64,16 +65,19 @@ jobs:
         run: |
           # The composite build packs the library jar, which must exist first.
           (cd piko-patches-library-lib && ./gradlew jar --no-daemon)
-          ./gradlew :patches:buildAndroid -Pversion="$VERSION" --no-daemon
+          # Set in gradle.properties rather than with -Pversion, which would also rename the
+          # included library build and its jar. The change is not committed.
+          sed -i "s/^version *=.*/version = $VERSION/" gradle.properties
+          ./gradlew :patches:buildAndroid --no-daemon
           test -f "patches/build/libs/patches-$VERSION.mpp"
           unzip -l "patches/build/libs/patches-$VERSION.mpp" classes.dex > /dev/null
 
       - name: Write release notes
         env:
           VERSION: ${{ steps.version.outputs.version }}
+          upstream: ${{ steps.version.outputs.upstream }}
         run: |
           previous="$(git tag --list 'v*mount*' --sort=-creatordate | head -n 1)"
-          upstream="$(sed -n 's/^version *= *//p' gradle.properties | tr -d '[:space:]')"
           {
             echo "## Piko Mount $VERSION"
             echo
