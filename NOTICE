@@ -9,3 +9,26 @@ https://github.com/crimera/piko
 
 This NOTICE file must be preserved and retained in all distributions
 of the Source Code and any Derivative Works.
+
+=============
+
+Modified version
+----------------
+
+This is a modified version of Piko, maintained at
+https://github.com/juanmacasado/piko. It is not affiliated with or
+endorsed by the upstream authors, and it tracks the upstream `dev` branch.
+
+Modifications Copyright (C) 2026 juanmacasado, licensed under the same
+terms. Changes made on 2026-11-27:
+
+- NewX patches work on mount (root) installs: newXMountComponentsPatch
+  hooks the app's appComponentFactory so extension activities and
+  receivers are hosted in non-exported stock components. Only Clone
+  stays unavailable on mounts.
+- Restore Twitter branding also renames the APP_NAME string.
+- The bundle is renamed "Piko Mount (unofficial fork)", builds against
+  the fork of Piko Patches Library in piko-patches-library-lib, and is
+  released by .github/workflows/mount-release.yml.
+
+The full list of changes is in the git history of the fork.

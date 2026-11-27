@@ -1,3 +1,19 @@
+> [!IMPORTANT]
+> **Piko Mount — unofficial fork** of [crimera/piko](https://github.com/crimera/piko).
+> It follows the upstream `dev` branch and makes the **NewX** (X / Twitter) patches work on
+> **mount (root) installs**: install the unmodified X, sign in, then patch it with Morphe
+> Manager's mount install on top, keeping the session. Every NewX patch works there except
+> Clone. All other patches are upstream's, unchanged.
+>
+> - Add it to Morphe Manager: `github.com/juanmacasado/piko`, or
+>   [add-source link](https://morphe.software/add-source?github=juanmacasado/piko&name=Piko%20Mount).
+>   Remove the official Piko source first if both target X.
+> - Report mount problems [here](https://github.com/juanmacasado/piko/issues), everything else
+>   upstream. Changes from upstream are listed in [NOTICE](NOTICE); how the fork is built and
+>   kept up to date is in [FORK.md](FORK.md).
+> - Not affiliated with or endorsed by the Piko authors. The upstream links below (Telegram,
+>   Crowdin, releases) are theirs.
+
 <div align="center">
 
 <img src="https://socialify.git.ci/crimera/piko/image?forks=1&language=1&name=1&owner=1&pattern=Circuit%20Board&stargazers=1&theme=Auto" alt="piko" width="640" height="320" />

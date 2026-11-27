@@ -1,0 +1,118 @@
+# Fork-only release of the Piko Mount bundle.
+#
+# Builds the patches against the forked Piko Patches Library in piko-patches-library-lib,
+# publishes the .mpp as a GitHub release and points patches-bundle.json at it on main and dev,
+# the branches Morphe Manager reads for the stable and pre-release channels.
+#
+# Versions are the upstream version plus a mount counter (3.12.0-dev.6.mount.4,
+# 3.12.0-mount.5), so they never collide with upstream tags.
+
+name: Mount release
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - patches-bundle.json
+  workflow_dispatch:
+
+concurrency:
+  group: mount-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Build and release
+    permissions:
+      contents: write
+      packages: read
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          submodules: true
+          fetch-depth: 0
+
+      - name: Setup Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Cache Gradle
+        uses: burrunan/gradle-cache-action@v3
+
+      - name: Compute version
+        id: version
+        run: |
+          base="$(sed -n 's/^version *= *//p' gradle.properties | tr -d '[:space:]')"
+          case "$base" in
+            *-*) version="$base.mount.$GITHUB_RUN_NUMBER" ;;
+            *) version="$base-mount.$GITHUB_RUN_NUMBER" ;;
+          esac
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "Releasing $version (upstream $base)"
+
+      - name: Build
+        env:
+          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          # The composite build packs the library jar, which must exist first.
+          (cd piko-patches-library-lib && ./gradlew jar --no-daemon)
+          ./gradlew :patches:buildAndroid -Pversion="$VERSION" --no-daemon
+          test -f "patches/build/libs/patches-$VERSION.mpp"
+          unzip -l "patches/build/libs/patches-$VERSION.mpp" classes.dex > /dev/null
+
+      - name: Write release notes
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          previous="$(git tag --list 'v*mount*' --sort=-creatordate | head -n 1)"
+          upstream="$(sed -n 's/^version *= *//p' gradle.properties | tr -d '[:space:]')"
+          {
+            echo "## Piko Mount $VERSION"
+            echo
+            echo "Unofficial fork of [crimera/piko](https://github.com/crimera/piko) with mount (root) install support for the NewX patches."
+            echo "Based on upstream \`dev\` at Piko $upstream ([upstream changelog](https://github.com/crimera/piko/blob/dev/CHANGELOG.md))."
+            echo
+            if [ -n "$previous" ]; then
+              echo "### Changes since $previous"
+              echo
+              git log --no-merges --format='* %s (%h)' "$previous..HEAD" | head -n 100
+            fi
+          } > release-notes.md
+          cat release-notes.md
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          gh release create "v$VERSION" "patches/build/libs/patches-$VERSION.mpp" \
+            --target "$GITHUB_SHA" \
+            --title "Piko Mount $VERSION" \
+            --notes-file release-notes.md
+
+      - name: Update patches-bundle.json
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          jq -n \
+            --arg created_at "$(date -u +%Y-%m-%dT%H:%M:%S)" \
+            --rawfile description release-notes.md \
+            --arg download_url "https://github.com/$GITHUB_REPOSITORY/releases/download/v$VERSION/patches-$VERSION.mpp" \
+            --arg version "$VERSION" \
+            '{created_at: $created_at, description: $description, download_url: $download_url, signature_download_url: "", version: $version}' \
+            > patches-bundle.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add patches-bundle.json
+          git commit -m "chore: Release v$VERSION [skip ci]"
+          git push origin HEAD:main
+          # dev serves Morphe's pre-release channel; it mirrors main so that channel stays on the fork.
+          git push --force origin HEAD:dev

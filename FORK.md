@@ -1,0 +1,55 @@
+# Piko Mount fork
+
+This repository is an unofficial fork of [crimera/piko](https://github.com/crimera/piko). It is
+licensed, like upstream, under the GNU GPL v3.0 or later with the attribution term in
+[NOTICE](NOTICE), which also lists what the fork changes.
+
+## Branches
+
+| Branch | Contents |
+|---|---|
+| `main` | Upstream `dev` plus the fork's commits. Morphe Manager reads `patches-bundle.json` from here. |
+| `dev` | A copy of `main`, so Morphe's pre-release channel also stays on the fork. Do not commit to it. |
+
+The forked library lives in [juanmacasado/piko-patches-library](https://github.com/juanmacasado/piko-patches-library)
+on its `mount` branch, checked out here as the `piko-patches-library-lib` submodule. Upstream's
+`settings.gradle.kts` builds against that folder instead of the published library when it exists.
+
+## Releases
+
+[`mount-release.yml`](.github/workflows/mount-release.yml) runs on every push to `main`. It builds
+the bundle, publishes a release named after the upstream version plus a mount counter
+(`3.12.0-dev.6.mount.4`), and updates `patches-bundle.json` on `main` and `dev`. Upstream's own
+release and translation workflows are disabled in this fork, as they need upstream's secrets.
+
+## Updating from upstream
+
+[`sync-upstream.yml`](.github/workflows/sync-upstream.yml) merges upstream `dev` into `main` every
+day and starts a release when anything changed. It fails, and GitHub sends a notification, when:
+
+- the merge conflicts, usually because upstream changed a line the fork also changed;
+- upstream changed a workflow file, which `GITHUB_TOKEN` is not allowed to push.
+
+Then merge by hand:
+
+```bash
+git remote add upstream https://github.com/crimera/piko.git   # once
+git config merge.ours.driver true                             # once, see .gitattributes
+git fetch upstream dev
+git switch main
+git merge upstream/dev
+# resolve conflicts, build with ./gradlew :patches:buildAndroid, then
+git push origin main
+```
+
+The library is not merged automatically. When upstream Piko starts requiring a newer
+Piko Patches Library, merge upstream into the library fork's `mount` branch and move the
+submodule:
+
+```bash
+cd piko-patches-library-lib
+git remote add upstream https://github.com/crimera/piko-patches-library.git   # once
+git fetch upstream dev && git merge upstream/dev && git push origin mount
+cd .. && git add piko-patches-library-lib && git commit -m "build: Update the forked library"
+git push origin main
+```

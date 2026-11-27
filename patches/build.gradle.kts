@@ -6,12 +6,14 @@ group = "crimera"
 
 patches {
     about {
-        name = "Piko"
-        description = "Morphe patches focused on Twitter/X"
-        source = "git@github.com:crimera/piko.git"
-        author = "crimera"
-        contact = "na"
-        website = "https://github.com/crimera/piko"
+        // Unofficial fork: the name and links must not pass it off as upstream Piko.
+        name = "Piko Mount (unofficial fork)"
+        description = "Piko patches by crimera with root mount install support for NewX. " +
+            "Unofficial fork of https://github.com/crimera/piko"
+        source = "git@github.com:juanmacasado/piko.git"
+        author = "crimera, fork by juanmacasado"
+        contact = "https://github.com/juanmacasado/piko/issues"
+        website = "https://github.com/juanmacasado/piko"
         license = "GNU General Public License v3.0"
     }
 }

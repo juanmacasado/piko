@@ -1,0 +1,63 @@
+# Fork-only: merges upstream Piko's dev branch into main and releases the result.
+#
+# A merge that conflicts is aborted and the run fails, so GitHub notifies the owner; such a merge
+# is resolved by hand (see "Updating from upstream" in FORK.md). A merge that changes
+# upstream's workflow files cannot be pushed with GITHUB_TOKEN either and also fails.
+
+name: Sync upstream
+
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Merge upstream dev
+    permissions:
+      contents: write
+      actions: write
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Merge
+        id: merge
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # .gitattributes marks the files the fork regenerates itself as merge=ours.
+          git config merge.ours.driver true
+          git remote add upstream https://github.com/crimera/piko.git
+          git fetch --no-tags upstream dev
+          if git merge-base --is-ancestor upstream/dev HEAD; then
+            echo "Already up to date with upstream dev"
+            echo "merged=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if ! git merge --no-edit -m "chore: Merge upstream dev $(git rev-parse --short upstream/dev)" upstream/dev; then
+            {
+              echo "### Merging upstream dev conflicts"
+              echo
+              git diff --name-only --diff-filter=U | sed 's/^/- /'
+            } >> "$GITHUB_STEP_SUMMARY"
+            git merge --abort
+            exit 1
+          fi
+          git push origin HEAD:main
+          echo "merged=true" >> "$GITHUB_OUTPUT"
+
+      - name: Release
+        if: steps.merge.outputs.merged == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        # A push made with GITHUB_TOKEN starts no workflow, so the release is dispatched.
+        run: gh workflow run mount-release.yml --ref main
