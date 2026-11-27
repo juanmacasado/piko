@@ -1,6 +1,5 @@
 package app.crimera.patches.newx.misc.navbar
 
-import app.crimera.patches.newx.utils.unsupportedOnMount
 import app.crimera.patches.newx.misc.drawer.DrawerItemModel
 import app.crimera.patches.newx.misc.drawer.isDrawerRowRenderer
 import app.crimera.patches.newx.misc.drawer.mutableMethod
@@ -140,7 +139,6 @@ val customizeNewXNavBarPatch =
         name = "NewX: Customize navigation bar",
         description = "Reorder, hide, and replace NewX bottom navigation bar items.",
     ) {
-        unsupportedOnMount()
         compatibleWith(COMPATIBILITY_NEW_X)
         category("NewX patches")
         dependsOn(newXExtensionPatch)

@@ -31,6 +31,7 @@ import java.util.Comparator;
 import java.util.Date;
 import java.util.Locale;
 
+import app.morphe.extension.crimera.mount.MountComponents;
 import app.morphe.extension.shared.Utils;
 
 /**
@@ -195,6 +196,7 @@ public final class NewXCrashHandler implements Thread.UncaughtExceptionHandler {
         Intent intent = new Intent(context, receiver);
         intent.setAction(receiver.getName() + ".ACTION");
         intent.putExtra(EXTRA_CRASH_PATH, report.getAbsolutePath());
+        intent = MountComponents.receiverIntent(context, intent);
         return PendingIntent.getBroadcast(context, requestCode, intent, pendingIntentFlags());
     }
 

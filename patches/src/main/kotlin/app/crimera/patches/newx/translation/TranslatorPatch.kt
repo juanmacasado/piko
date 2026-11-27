@@ -37,7 +37,6 @@ import app.crimera.patches.newx.settings.Categories
 import app.crimera.patches.newx.settings.Groups
 import app.crimera.patches.newx.settings.newXSettings
 import app.crimera.patches.newx.utils.Constants.COMPATIBILITY_NEW_X
-import app.crimera.patches.newx.utils.unsupportedOnMount
 import app.crimera.patches.settings.customScreen
 import app.crimera.patches.settings.group
 import app.crimera.patches.settings.settingStrings
@@ -234,7 +233,6 @@ val newXTranslatorPatch =
         description = "Adds a Translate post-menu option and optional inline translation with free or custom " +
             "translators (Google, FxTwitter, OpenAI-compatible, DeepL, LibreTranslate).",
     ) {
-        unsupportedOnMount()
         compatibleWith(COMPATIBILITY_NEW_X)
         category("NewX patches")
         dependsOn(newXExtensionPatch, newXTimelineModelResolutionPatch, newXPostModelResolutionPatch)

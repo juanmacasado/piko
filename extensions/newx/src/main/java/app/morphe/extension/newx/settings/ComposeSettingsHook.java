@@ -5,6 +5,7 @@ import android.content.Intent;
 
 import kotlin.jvm.functions.Function0;
 
+import app.morphe.extension.crimera.mount.MountComponents;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
@@ -46,7 +47,8 @@ public final class ComposeSettingsHook {
             if (context == null) throw new IllegalStateException("Shared context is not initialized");
             Intent intent = new Intent(context, NewXSettingsActivity.class);
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            context.startActivity(intent);
+            // On a mount install the activity is not registered and runs inside a stock host.
+            context.startActivity(MountComponents.activityIntent(context, intent, false));
         } catch (Exception exception) {
             NewXLogger.printException(() -> "Failed to open NewX settings", exception);
             Utils.showToastShort(ResourceUtils.getStringOrThrow("piko_newx_settings_open_failed"));

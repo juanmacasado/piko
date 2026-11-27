@@ -6,7 +6,6 @@
 
 package app.crimera.patches.newx.misc.bringbacktwitter
 
-import app.crimera.patches.newx.utils.unsupportedOnMount
 import app.crimera.patches.newx.utils.Constants.COMPATIBILITY_NEW_X
 import app.crimera.bytecode.insertHook
 import app.crimera.patches.common.requireExactlyOne
@@ -220,7 +219,6 @@ private fun validateNormalSplashDismiss(reference: MethodReference) {
 
 private val restoreTwitterLaunchRevealPatch =
     patch {
-        unsupportedOnMount(default = false)
         compatibleWith(COMPATIBILITY_NEW_X)
         category("NewX patches")
 
@@ -363,7 +361,6 @@ val bringBackTwitterPatch =
         description = "Bring back old Twitter icons and name",
         default = false,
     ) {
-        unsupportedOnMount(default = false)
         compatibleWith(COMPATIBILITY_NEW_X)
         category("NewX patches")
 
@@ -376,6 +373,11 @@ val bringBackTwitterPatch =
             
             resourceXml("AndroidManifest.xml").use { manifest ->
                 manifest.elements("application").first().setAttribute("android:label", "Twitter")
+            }
+            // A mount install keeps the stock manifest, whose label is @string/APP_NAME, but the
+            // launcher resolves it from the patched resource table.
+            resourceXml("res/values/strings.xml").use { strings ->
+                strings.resourceOrNull("APP_NAME")?.text = "Twitter"
             }
 
             // region Change app icons

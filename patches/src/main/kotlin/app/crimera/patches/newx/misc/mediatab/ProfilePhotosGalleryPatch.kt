@@ -3,7 +3,6 @@ package app.crimera.patches.newx.misc.mediatab
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.classDefForEach
-import app.crimera.patches.newx.utils.unsupportedOnMount
 import app.crimera.patches.newx.misc.extension.newXExtensionPatch
 import app.crimera.patches.newx.misc.inlineactions.newXThumbnailCachePatch
 import app.crimera.patches.newx.misc.inlineactions.provesValueFromInstruction
@@ -1729,7 +1728,6 @@ val newXProfilePhotosGalleryPatch =
         name = "NewX: Gallery profile Photos tab",
         description = "Replaces the profile Photos timeline with a three-column media gallery.",
     ) {
-        unsupportedOnMount()
         compatibleWith(COMPATIBILITY_NEW_X)
         category("NewX patches")
         dependsOn(newXExtensionPatch, newXDefaultMediaTabPatch, newXThumbnailCachePatch)

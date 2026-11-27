@@ -1,6 +1,5 @@
 package app.crimera.patches.newx.timeline
 
-import app.crimera.patches.newx.utils.unsupportedOnMount
 import app.crimera.patches.newx.settings.Categories
 import app.crimera.patches.settings.returnVoidIfEnabled
 import app.crimera.patches.settings.settingStrings
@@ -71,7 +70,6 @@ val newXHideSpacesBarPatch =
         name = "NewX: Hide Spaces bar",
         description = "Hides the Spaces bar above NewX timelines.",
     ) {
-        unsupportedOnMount()
         compatibleWith(COMPATIBILITY_NEW_X)
         category("NewX patches")
 

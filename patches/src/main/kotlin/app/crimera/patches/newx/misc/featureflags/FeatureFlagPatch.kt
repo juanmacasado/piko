@@ -1,6 +1,5 @@
 package app.crimera.patches.newx.misc.featureflags
 
-import app.crimera.patches.newx.utils.unsupportedOnMount
 import app.crimera.patches.newx.misc.extension.newXExtensionPatch
 import app.crimera.patches.common.scopedMatchAllOrNull
 import app.crimera.patches.newx.settings.Categories
@@ -140,7 +139,6 @@ val featureFlagPatch =
         name = "NewX: Feature switch overrides",
         description = "Adds searchable, typed NewX feature switch overrides.",
     ) {
-        unsupportedOnMount()
         compatibleWith(COMPATIBILITY_NEW_X)
         category("NewX patches")
         dependsOn(newXExtensionPatch)

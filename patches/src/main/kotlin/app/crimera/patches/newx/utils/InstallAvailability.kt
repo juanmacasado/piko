@@ -5,9 +5,11 @@ import app.morphe.patcher.patch.PatchAvailability
 import app.morphe.patcher.patch.PatchBuilder
 
 /**
- * Mounts retain the stock manifest registrations. Settings, downloader components and package
- * changes therefore require a standard install. Apply this to selectable patches: availability
- * is selection metadata and is not inherited from their dependencies.
+ * Mounts retain the stock manifest registrations. Extension activities and receivers still work
+ * there because `newXMountComponentsPatch` hosts them in stock components, but changes that only
+ * take effect through the manifest itself, such as a package rename, cannot. Apply this
+ * to selectable patches: availability is selection metadata and is not inherited from their
+ * dependencies.
  *
  * [default] must match the patch declaration so non-mount selection keeps its existing behavior.
  */

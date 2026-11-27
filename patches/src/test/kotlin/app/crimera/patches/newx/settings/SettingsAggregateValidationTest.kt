@@ -1,7 +1,5 @@
 package app.crimera.patches.newx.settings
 
-import app.crimera.patches.downloader.downloaderManifestPatch
-import app.crimera.patches.newx.misc.bringbacktwitter.bringBackTwitterPatch
 import app.crimera.patches.newx.misc.clone.clonePatch
 import app.morphe.patcher.patch.ApkArchitecture
 import app.morphe.patcher.patch.InstallerType
@@ -44,13 +42,11 @@ class SettingsAggregateValidationTest {
     }
 
     @Test
-    fun `selectable patches cannot pull settings or added components into a mount install`() {
+    fun `only manifest-only changes are unavailable on a mount install`() {
+        // Settings and downloader components are hosted in stock components on mounts (see
+        // newXMountComponentsPatch); only the package rename needs the manifest itself.
         val standardOnly = setOf(
-            newXSettingsPatch,
-            newXSettingsResourcePatch,
-            downloaderManifestPatch,
             clonePatch,
-            bringBackTwitterPatch,
         )
         fun Patch.requiresStandardInstall(visited: MutableSet<Patch> = mutableSetOf()): Boolean =
             visited.add(this) && (this in standardOnly || dependencies.any { it.requiresStandardInstall(visited) })

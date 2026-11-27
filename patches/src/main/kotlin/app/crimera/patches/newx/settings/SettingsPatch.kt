@@ -1,5 +1,6 @@
 package app.crimera.patches.newx.settings
 
+import app.crimera.patches.newx.misc.mount.newXMountComponentsPatch
 import app.crimera.patches.settings.insertSettingsStartupHook
 import app.crimera.patches.settings.prepareSettingsRegistryLoad
 import app.crimera.patches.newx.misc.extension.newXExtensionPatch
@@ -34,6 +35,7 @@ internal val newXSettingsPatch =
         dependsOn(
             newXExtensionPatch,
             newXSettingsResourcePatch,
+            newXMountComponentsPatch,
             addResourcesPatch,
         )
 
