@@ -98,6 +98,7 @@ jobs:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
           gh release create "v$VERSION" "patches/build/libs/patches-$VERSION.mpp" \
+            --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \
             --title "Piko Mount $VERSION" \
             --notes-file release-notes.md

@@ -59,5 +59,6 @@ jobs:
         if: steps.merge.outputs.merged == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        # A push made with GITHUB_TOKEN starts no workflow, so the release is dispatched.
-        run: gh workflow run mount-release.yml --ref main
+        # A push made with GITHUB_TOKEN starts no workflow, so the release is dispatched. The
+        # repository is explicit: gh would otherwise pick the remote named upstream, crimera/piko.
+        run: gh workflow run mount-release.yml --repo "$GITHUB_REPOSITORY" --ref main
