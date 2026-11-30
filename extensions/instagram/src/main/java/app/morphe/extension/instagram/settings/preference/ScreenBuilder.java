@@ -349,10 +349,10 @@ public class ScreenBuilder {
             );
             addPreference(
                     helper.availableWhen(
-                            helper.listPreference(
-                                    str("piko_hidden_chats_taps"),
-                                    str("piko_hidden_chats_taps_desc"),
-                                    Settings.HIDDEN_CHATS_TAPS
+                            helper.buttonPreference(
+                                    str("piko_view_hidden_chats"),
+                                    "",
+                                    "view_hidden_chats"
                             ),
                             () -> SharedPref.getBooleanPref(Settings.HIDDEN_CHATS)
                     )
@@ -406,6 +406,15 @@ public class ScreenBuilder {
                             str("piko_view_stories_anonymously"),
                             "",
                             Settings.VIEW_STORIES_ANONYMOUSLY
+                    )
+            );
+        }
+        if (SettingsStatus.pauseReelsWatchHistory) {
+            addPreference(
+                    helper.switchPreference(
+                            str("piko_pause_reels_watch_history"),
+                            "",
+                            Settings.PAUSE_REELS_WATCH_HISTORY
                     )
             );
         }
@@ -860,6 +869,13 @@ public class ScreenBuilder {
                     Settings.RESUME_REELS_AFTER_SCROLLING
             ));
         }
+        if (SettingsStatus.hideReelsCommentBar) {
+            addPreference(helper.switchPreference(
+                    str("piko_hide_reels_comment_bar"),
+                    str("piko_hide_reels_comment_bar_desc"),
+                    Settings.HIDE_REELS_COMMENT_BAR
+            ));
+        }
     }
 
     public void buildInstantsSection() {
@@ -1201,6 +1217,15 @@ public class ScreenBuilder {
                     )
             );
         }
+        if (SettingsStatus.disableStorySwipeUpReply) {
+            addPreference(
+                    helper.switchPreference(
+                            str("piko_disable_story_swipe_up_reply"),
+                            "",
+                            Settings.DISABLE_STORY_SWIPE_UP_REPLY
+                    )
+            );
+        }
         if (SettingsStatus.loopStory) {
             addPreference(
                     helper.switchPreference(
@@ -1300,7 +1325,7 @@ public class ScreenBuilder {
             );
         }
 
-        if (SettingsStatus.resumeReelsAfterScrolling){
+        if (SettingsStatus.resumeReelsAfterScrolling || SettingsStatus.hideReelsCommentBar) {
             addPreference(
                     helper.categoryPreference(
                             str("piko_navigation_tab_reels"),

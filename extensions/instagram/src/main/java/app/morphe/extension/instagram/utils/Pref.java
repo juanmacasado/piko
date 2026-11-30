@@ -105,6 +105,10 @@ public class Pref {
                 && (SharedPref.getBooleanPref(Settings.VIEW_LIVE_ANONYMOUSLY) || getTurnOnAllGhostModes());
     }
 
+    public static boolean pauseReelsWatchHistory() {
+        return SharedPref.getBooleanPref(Settings.PAUSE_REELS_WATCH_HISTORY) || getTurnOnAllGhostModes();
+    }
+
     public static boolean disableScreenshotDetection() {
         return SharedPref.getBooleanPref(Settings.DISABLE_SCREENSHOT_DETECTION) || Pref.getTurnOnAllGhostModes();
     }
@@ -367,6 +371,10 @@ public class Pref {
 
     public static boolean disableStoryFlipping() {
         return SharedPref.getBooleanPref(Settings.DISABLE_STORY_FLIPPING);
+    }
+
+    public static boolean disableStorySwipeUpReply() {
+        return SharedPref.getBooleanPref(Settings.DISABLE_STORY_SWIPE_UP_REPLY);
     }
 
     public static boolean loopStory() {
@@ -632,11 +640,4 @@ public class Pref {
         return SharedPref.getBooleanPref(Settings.HIDDEN_CHATS_MUTE);
     }
 
-    public static int hiddenChatsTaps() {
-        try {
-            return Integer.parseInt(SharedPref.getStringPref(Settings.HIDDEN_CHATS_TAPS));
-        } catch (NumberFormatException e) {
-            return 3;
-        }
-    }
 }

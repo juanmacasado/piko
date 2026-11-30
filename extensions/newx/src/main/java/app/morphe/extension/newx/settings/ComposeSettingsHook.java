@@ -3,6 +3,9 @@ package app.morphe.extension.newx.settings;
 import android.content.Context;
 import android.content.Intent;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import kotlin.jvm.functions.Function0;
 
 import app.morphe.extension.crimera.mount.MountComponents;
@@ -41,14 +44,31 @@ public final class ComposeSettingsHook {
         return SETTINGS_CLICK_HANDLER;
     }
 
+    /** Injection point: intent launching NewX settings for navigation-target rows. */
+    public static Intent getSettingsIntent() {
+        Context context = Utils.getContext();
+        if (context == null) throw new IllegalStateException("Shared context is not initialized");
+        Intent intent = new Intent(context, NewXSettingsActivity.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        // On a mount install the activity is not registered and runs inside a stock host. X starts
+        // this intent itself for navigation-target rows, so the redirect belongs here.
+        return MountComponents.activityIntent(context, intent, false);
+    }
+
+    /** Injection point: returns a new list containing all existing rows followed by the Piko row. */
+    public static List<Object> appendRow(List<?> rows, Object row) {
+        ArrayList<Object> result = new ArrayList<>(rows.size() + 1);
+        result.addAll(rows);
+        result.add(row);
+        return result;
+    }
+
     private static void openSettings() {
         try {
+            Intent intent = getSettingsIntent();
             Context context = Utils.getContext();
             if (context == null) throw new IllegalStateException("Shared context is not initialized");
-            Intent intent = new Intent(context, NewXSettingsActivity.class);
-            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            // On a mount install the activity is not registered and runs inside a stock host.
-            context.startActivity(MountComponents.activityIntent(context, intent, false));
+            context.startActivity(intent);
         } catch (Exception exception) {
             NewXLogger.printException(() -> "Failed to open NewX settings", exception);
             Utils.showToastShort(ResourceUtils.getStringOrThrow("piko_newx_settings_open_failed"));
