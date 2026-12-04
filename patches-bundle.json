@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-03T05:04:17",
-  "description": "## Piko Mount 3.12.0-dev.7.mount.6\n\nUnofficial fork of [crimera/piko](https://github.com/crimera/piko) with mount (root) install support for the NewX patches.\nBased on upstream `dev` at Piko 3.12.0-dev.7 ([upstream changelog](https://github.com/crimera/piko/blob/dev/CHANGELOG.md)).\n\n### Changes since v3.12.0-dev.7.mount.5\n\n* docs(Instagram): Annotate flag IDs with their MetaConfig names (3e733bee)\n* improve(Instagram): Consolidate settings for suggested accounts and toolbar buttons (c797750a)\n* chore: Release v3.12.0-dev.7.mount.5 [skip ci] (0df51f9d)\n",
-  "download_url": "https://github.com/juanmacasado/piko/releases/download/v3.12.0-dev.7.mount.6/patches-3.12.0-dev.7.mount.6.mpp",
+  "created_at": "2026-12-04T06:01:45",
+  "description": "## Piko Mount 3.12.0-dev.7.mount.7\n\nUnofficial fork of [crimera/piko](https://github.com/crimera/piko) with mount (root) install support for the NewX patches.\nBased on upstream `dev` at Piko 3.12.0-dev.7 ([upstream changelog](https://github.com/crimera/piko/blob/dev/CHANGELOG.md)).\n\n### Changes since v3.12.0-dev.7.mount.6\n\n* feat(Instagram): Add recommended flags (adb08094)\n* feat(Instagram): Add post details and download dates to filename templates (3e98cbad)\n* refactor: Use Patcher 2.8.0 temporary register syntax (#2482) (4be323b4)\n* chore(deps): Update Morphe Patcher to 2.8.2 (04621ebf)\n* chore(Instagram): Simplify settings, media, and download code (deda57dc)\n* chore: Release v3.12.0-dev.7.mount.6 [skip ci] (95b70a9a)\n",
+  "download_url": "https://github.com/juanmacasado/piko/releases/download/v3.12.0-dev.7.mount.7/patches-3.12.0-dev.7.mount.7.mpp",
   "signature_download_url": "",
-  "version": "3.12.0-dev.7.mount.6"
+  "version": "3.12.0-dev.7.mount.7"
 }
