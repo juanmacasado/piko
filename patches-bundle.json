@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-08T19:16:29",
-  "description": "## Piko Mount 3.12.0-mount.9\n\nUnofficial fork of [crimera/piko](https://github.com/crimera/piko) with mount (root) install support for the NewX patches.\nBased on upstream `dev` at Piko 3.12.0 ([upstream changelog](https://github.com/crimera/piko/blob/dev/CHANGELOG.md)).\n\n### Changes since v3.12.0-dev.8.mount.8\n\n* chore: Release v3.12.0 [skip ci] (969c49f4)\n* chore(translations): Update translations from Crowdin (6453bc4c)\n* chore: Release v3.12.0-dev.9 [skip ci] (24b845e3)\n* feat(Twitter): Add NewX 12.47 and 12.48.1 to compatibility list (7f48a956)\n* feat(Twitter): Move sheet UI to shared crimera library and rework client-side bookmark folders (bdb15612)\n* fix(Twitter): Match outlined item-event consumers in NewX profile photos gallery (6b54be91)\n* feat(Twitter): Add Hide Videos for you patch for NewX (f8822b3e)\n* fix(Twitter): Harden NewX patches for 12.48 bytecode and model changes (e5f7a1db)\n* feat(Twitter): Add timeline post previews and full media viewer for NewX bookmark folders (16753375)\n* fix(Twitter): Gate NewX bookmark folders drawer shortcut on Profile item (03956f86)\n* feat(Twitter): Add bookmark folder sorting, popup menus, and drawer/navbar shortcuts for NewX (42afaa8e)\n* feat(Twitter): Add client-side bookmark folders for NewX (67408b60)\n* chore: Release v3.12.0-dev.8.mount.8 [skip ci] (5278d4c6)\n",
-  "download_url": "https://github.com/juanmacasado/piko/releases/download/v3.12.0-mount.9/patches-3.12.0-mount.9.mpp",
+  "created_at": "2026-12-08T19:21:12",
+  "description": "## Piko Mount 3.12.0-mount.10\n\nUnofficial fork of [crimera/piko](https://github.com/crimera/piko) with mount (root) install support for the NewX patches.\nBased on upstream `dev` at Piko 3.12.0 ([upstream changelog](https://github.com/crimera/piko/blob/dev/CHANGELOG.md)).\n\n### Changes since v3.12.0-mount.9\n\n* refactor(newx): Keep upstream's mount markers and no-op them (b17a3f1e)\n* chore: Release v3.12.0-mount.9 [skip ci] (30fe782c)\n",
+  "download_url": "https://github.com/juanmacasado/piko/releases/download/v3.12.0-mount.10/patches-3.12.0-mount.10.mpp",
   "signature_download_url": "",
-  "version": "3.12.0-mount.9"
+  "version": "3.12.0-mount.10"
 }
