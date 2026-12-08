@@ -14,6 +14,7 @@ import app.crimera.patches.common.valueReachesRegister
 import app.crimera.patches.newx.settings.Categories
 import app.crimera.patches.newx.settings.newXToggle
 import app.crimera.patches.newx.utils.Constants.COMPATIBILITY_NEW_X
+import app.crimera.patches.newx.utils.unsupportedOnMount
 import app.crimera.patches.settings.SettingReadRegisterConstraint
 import app.crimera.patches.settings.ToggleSettingDefinition
 import app.crimera.patches.settings.injectRead
@@ -236,6 +237,7 @@ val newXDisableBlurPatch =
         description =
             "Disables Haze blur in NewX Compose UI while preserving configured fallback tint and scrim effects.",
     ) {
+        unsupportedOnMount()
         compatibleWith(COMPATIBILITY_NEW_X)
         category("NewX patches")
 

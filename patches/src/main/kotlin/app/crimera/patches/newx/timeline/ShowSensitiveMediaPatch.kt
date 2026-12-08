@@ -1,5 +1,6 @@
 package app.crimera.patches.newx.timeline
 
+import app.crimera.patches.newx.utils.unsupportedOnMount
 import app.crimera.patches.newx.models.resolvedNewXPostMediaModels
 import app.crimera.patches.newx.models.newXPostMediaModelResolutionPatch
 import app.crimera.patches.newx.settings.Categories
@@ -74,6 +75,7 @@ val newXShowSensitiveMediaPatch =
         name = "NewX: Show sensitive media",
         description = "Shows sensitive and age-restricted media without confirmation in NewX.",
     ) {
+        unsupportedOnMount()
         compatibleWith(COMPATIBILITY_NEW_X)
         category("NewX patches")
         dependsOn(newXPostMediaModelResolutionPatch)

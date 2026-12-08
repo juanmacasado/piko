@@ -19,8 +19,22 @@ on its `mount` branch, checked out here as the `piko-patches-library-lib` submod
 
 [`mount-release.yml`](.github/workflows/mount-release.yml) runs on every push to `main`. It builds
 the bundle, publishes a release named after the upstream version plus a mount counter
-(`3.12.0-dev.6.mount.4`), and updates `patches-bundle.json` on `main` and `dev`. Upstream's own
+(`3.12.0-dev.6.mount.4`, `3.12.0-mount.9`), and updates `patches-bundle.json` on `main` and `dev`. Upstream's own
 release and translation workflows are disabled in this fork, as they need upstream's secrets.
+
+## How mount support stays small
+
+Upstream marks the NewX patches that need settings or downloader components with
+`unsupportedOnMount()`. The fork keeps those calls exactly as upstream writes them and turns the
+function into a no-op in [`InstallAvailability.kt`](patches/src/main/kotlin/app/crimera/patches/newx/utils/InstallAvailability.kt),
+so merges do not conflict on them and new upstream patches work on mounts unchanged. Clone, which
+needs the manifest itself, uses `requiresStandardInstall()` instead.
+
+Before building, `mount-release.yml` runs [`check_mount_components.py`](.github/scripts/check_mount_components.py).
+It fails the release when upstream declares a NewX manifest component that `MountComponents`
+does not host, or builds an explicit intent for an extension class without going through it.
+Route the new component through `MountComponents.activityIntent` or `receiverIntent`, then add it
+to `HOSTED` in the script.
 
 ## Updating from upstream
 

@@ -1,5 +1,6 @@
 package app.crimera.patches.newx.misc.serverlogging
 
+import app.crimera.patches.newx.utils.unsupportedOnMount
 import app.crimera.patches.newx.misc.extension.newXExtensionPatch
 import app.crimera.patches.newx.settings.Categories
 import app.crimera.patches.newx.settings.Groups
@@ -78,6 +79,7 @@ val newXServerLoggingPatch =
         description = "Captures parsed NewX server errors in memory and exports them on demand.",
         default = false,
     ) {
+        unsupportedOnMount(default = false)
         compatibleWith(COMPATIBILITY_NEW_X)
         category("NewX patches")
         dependsOn(newXExtensionPatch)

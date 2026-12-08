@@ -2,6 +2,7 @@ package app.crimera.patches.newx.misc.profiletabs
 
 import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.classDefByStrings
+import app.crimera.patches.newx.utils.unsupportedOnMount
 import app.crimera.bytecode.insertHook
 import app.crimera.bytecode.methodReference
 import app.crimera.patches.common.OBJECT_MOVE_OPCODES
@@ -100,6 +101,7 @@ val customizeNewXProfileTabsPatch =
         name = "NewX: Customize profile tabs",
         description = "Reorder and hide the tabs shown on profile screens.",
     ) {
+        unsupportedOnMount()
         compatibleWith(COMPATIBILITY_NEW_X)
         category("NewX patches")
         dependsOn(newXExtensionPatch)

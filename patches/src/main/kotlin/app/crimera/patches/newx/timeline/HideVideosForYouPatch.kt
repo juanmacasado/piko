@@ -1,5 +1,6 @@
 package app.crimera.patches.newx.timeline
 
+import app.crimera.patches.newx.utils.unsupportedOnMount
 import app.crimera.patches.newx.models.newXTimelineModelAdapterPatch
 import app.crimera.patches.newx.settings.Categories
 import app.crimera.patches.settings.settingStrings
@@ -14,6 +15,7 @@ val newXHideVideosForYouPatch =
         name = "NewX: Hide Videos for you",
         description = "Removes the Videos for you carousel from NewX timelines.",
     ) {
+        unsupportedOnMount()
         compatibleWith(COMPATIBILITY_NEW_X)
         category("NewX patches")
         dependsOn(newXTimelineModelAdapterPatch, newXTimelineFilterPatch)

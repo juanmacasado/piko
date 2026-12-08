@@ -5,6 +5,7 @@ import app.crimera.patches.newx.models.fieldForToStringLabel
 import app.crimera.patches.newx.settings.Categories
 import app.crimera.patches.newx.settings.newXToggle
 import app.crimera.patches.newx.utils.Constants.COMPATIBILITY_NEW_X
+import app.crimera.patches.newx.utils.unsupportedOnMount
 import app.crimera.patches.settings.returnVoidIfEnabled
 import app.crimera.patches.settings.settingStrings
 import app.morphe.patcher.Fingerprint
@@ -32,6 +33,7 @@ val newXHideNewPostButtonPatch =
         name = "NewX: Hide compose button",
         description = "Hides the floating compose button on NewX timelines.",
     ) {
+        unsupportedOnMount()
         compatibleWith(COMPATIBILITY_NEW_X)
         category("NewX patches")
 

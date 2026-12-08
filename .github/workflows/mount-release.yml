@@ -42,6 +42,11 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      - name: Check mount hosting
+        # Fails when upstream adds a NewX manifest component or explicit intent that
+        # MountComponents does not handle yet, instead of releasing a bundle broken on mounts.
+        run: python3 -I .github/scripts/check_mount_components.py .
+
       - name: Cache Gradle
         uses: burrunan/gradle-cache-action@v3
 

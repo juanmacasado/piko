@@ -43,6 +43,7 @@ import app.crimera.patches.newx.utils.Constants.BOOKMARK_FOLDERS_DESCRIPTOR
 import app.crimera.patches.newx.utils.Constants.COMPATIBILITY_NEW_X
 import app.crimera.patches.newx.utils.Constants.DRAWER_CATALOG_DESCRIPTOR
 import app.crimera.patches.newx.utils.Constants.OPEN_BOOKMARK_FOLDERS_ACTION_DESCRIPTOR
+import app.crimera.patches.newx.utils.unsupportedOnMount
 import app.crimera.patches.settings.SettingsRegistrationState
 import app.crimera.patches.settings.action
 import app.crimera.patches.settings.group
@@ -173,6 +174,7 @@ val newXBookmarkFoldersPatch =
         name = "NewX: Client-side bookmark folders",
         description = "Organize posts into local bookmark folders by long-pressing the bookmark icon, without X Premium.",
     ) {
+        unsupportedOnMount()
         compatibleWith(COMPATIBILITY_NEW_X)
         category("NewX patches")
         dependsOn(

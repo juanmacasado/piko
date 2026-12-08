@@ -31,4 +31,11 @@ terms. Changes made on 2026-11-27:
   the fork of Piko Patches Library in piko-patches-library-lib, and is
   released by .github/workflows/mount-release.yml.
 
+Changes made on 2026-12-08:
+
+- Upstream's unsupportedOnMount() calls are kept unchanged and the
+  function no longer makes a patch unavailable on mounts; Clone uses
+  requiresStandardInstall() instead. A release check fails when upstream
+  adds a NewX manifest component that is not hosted on mounts.
+
 The full list of changes is in the git history of the fork.
