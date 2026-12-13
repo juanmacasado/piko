@@ -2,7 +2,7 @@
 
 This repository is an unofficial fork of [crimera/piko](https://github.com/crimera/piko). It is
 licensed, like upstream, under the GNU GPL v3.0 or later with the attribution term in
-[NOTICE](NOTICE), which also lists what the fork changes.
+[NOTICE](NOTICE). What the fork changes, with dates, is listed in [MODIFICATIONS.md](MODIFICATIONS.md).
 
 ## Branches
 

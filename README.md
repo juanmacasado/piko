@@ -9,7 +9,7 @@
 >   [add-source link](https://morphe.software/add-source?github=juanmacasado/piko&name=Piko%20Mount).
 >   Remove the official Piko source first if both target X.
 > - Report mount problems [here](https://github.com/juanmacasado/piko/issues), everything else
->   upstream. Changes from upstream are listed in [NOTICE](NOTICE); how the fork is built and
+>   upstream. Changes from upstream are listed in [MODIFICATIONS.md](MODIFICATIONS.md); how the fork is built and
 >   kept up to date is in [FORK.md](FORK.md).
 > - Not affiliated with or endorsed by the Piko authors. The upstream links below (Telegram,
 >   Crowdin, releases) are theirs.

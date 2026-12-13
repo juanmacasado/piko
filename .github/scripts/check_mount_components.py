@@ -8,6 +8,7 @@ a component upstream adds later would break silently there. This script fails in
 
 - a manifest component declared by the NewX patches or the forked library that is not in HOSTED;
 - a Java file that builds an explicit intent for an extension class without using MountComponents.
+  Explicit intents for other apps are not affected by mounts and pass.
 
 When it fails, route the new component through MountComponents (see FORK.md), then add it here.
 """
@@ -37,7 +38,15 @@ EXTENSION_DIRS = [
 
 COMPONENT_TAG = re.compile(r'(appendChild\(\s*"(activity|receiver|service|provider)"|ManifestComponent\()')
 EXTENSION_CLASS = re.compile(r'"(app\.morphe\.extension\.[A-Za-z0-9_.$]+)"')
-EXPLICIT_INTENT = re.compile(r'new (?:[A-Za-z0-9_]+\.)*Intent\([^;]*?\b[A-Z][A-Za-z0-9_]*\.class\s*\)|\.setClass(Name)?\(|\.setComponent\(')
+# An explicit intent for an extension component: a class literal, or a name in the extension
+# package. Intents for other apps (a package name held in a variable, another app's class name)
+# are not affected by mounts and are left alone.
+EXPLICIT_INTENT = re.compile(
+    r'new (?:[A-Za-z0-9_]+\.)*Intent\([^;]*?\b[A-Z][A-Za-z0-9_]*\.class\s*\)'
+    r'|\.setClass\([^;]*?\.class\b'
+    r'|(?:\.setClassName|\.setComponent|new (?:[A-Za-z0-9_]+\.)*ComponentName)\([^;]*?'
+    r'(?:\b[A-Z][A-Za-z0-9_]*\.class\b|"app\.morphe\.extension\.)'
+)
 
 problems = []
 
