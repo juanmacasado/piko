@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-16T01:13:17",
-  "description": "## Piko Mount 3.13.0-dev.2.mount.15\n\nUnofficial fork of [crimera/piko](https://github.com/crimera/piko) with mount (root) install support for the NewX patches.\nBased on upstream `dev` at Piko 3.13.0-dev.2 ([upstream changelog](https://github.com/crimera/piko/blob/dev/CHANGELOG.md)).\n\n### Changes since v3.13.0-dev.2.mount.14\n\n* chore(Instagram): Organize patches by feature and separate settings screen responsibilities (7b4a5736)\n* chore: Release v3.13.0-dev.2.mount.14 [skip ci] (ae54d478)\n",
-  "download_url": "https://github.com/juanmacasado/piko/releases/download/v3.13.0-dev.2.mount.15/patches-3.13.0-dev.2.mount.15.mpp",
+  "created_at": "2026-12-18T11:21:54",
+  "description": "## Piko Mount 3.13.0-dev.2.mount.16\n\nUnofficial fork of [crimera/piko](https://github.com/crimera/piko) with mount (root) install support for the NewX patches.\nBased on upstream `dev` at Piko 3.13.0-dev.2 ([upstream changelog](https://github.com/crimera/piko/blob/dev/CHANGELOG.md)).\n\n### Changes since v3.13.0-dev.2.mount.15\n\n* improve(Instagram): Prefer higher-quality photos and videos when downloading (3210304a)\n* fix(Instagram): Preserve custom app icon edge colors during launcher animations (216f3ed5)\n* fix(Instagram): Hide suggested accounts between stories (c9fc1dff)\n* fix(Instagram): Download carousel photos at higher resolution (3859a7d1)\n* feat(Instagram): make splash screen follow active appearance settings (#2584) (d5136e4e)\n* chore: Release v3.13.0-dev.2.mount.15 [skip ci] (c0d445d0)\n",
+  "download_url": "https://github.com/juanmacasado/piko/releases/download/v3.13.0-dev.2.mount.16/patches-3.13.0-dev.2.mount.16.mpp",
   "signature_download_url": "",
-  "version": "3.13.0-dev.2.mount.15"
+  "version": "3.13.0-dev.2.mount.16"
 }
