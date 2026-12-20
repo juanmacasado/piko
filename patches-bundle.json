@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-18T11:21:54",
-  "description": "## Piko Mount 3.13.0-dev.2.mount.16\n\nUnofficial fork of [crimera/piko](https://github.com/crimera/piko) with mount (root) install support for the NewX patches.\nBased on upstream `dev` at Piko 3.13.0-dev.2 ([upstream changelog](https://github.com/crimera/piko/blob/dev/CHANGELOG.md)).\n\n### Changes since v3.13.0-dev.2.mount.15\n\n* improve(Instagram): Prefer higher-quality photos and videos when downloading (3210304a)\n* fix(Instagram): Preserve custom app icon edge colors during launcher animations (216f3ed5)\n* fix(Instagram): Hide suggested accounts between stories (c9fc1dff)\n* fix(Instagram): Download carousel photos at higher resolution (3859a7d1)\n* feat(Instagram): make splash screen follow active appearance settings (#2584) (d5136e4e)\n* chore: Release v3.13.0-dev.2.mount.15 [skip ci] (c0d445d0)\n",
-  "download_url": "https://github.com/juanmacasado/piko/releases/download/v3.13.0-dev.2.mount.16/patches-3.13.0-dev.2.mount.16.mpp",
+  "created_at": "2026-12-20T10:54:11",
+  "description": "## Piko Mount 3.13.0-dev.3.mount.17\n\nUnofficial fork of [crimera/piko](https://github.com/crimera/piko) with mount (root) install support for the NewX patches.\nBased on upstream `dev` at Piko 3.13.0-dev.3 ([upstream changelog](https://github.com/crimera/piko/blob/dev/CHANGELOG.md)).\n\n### Changes since v3.13.0-dev.2.mount.16\n\n* feat(Instagram): Integrate DM and story receipts after interactions into anonymous viewing patches (6b58f26f)\n* improve(Instagram): Treat DM reactions as replies when marking chats as read (98245073)\n* fix(Instagram): make buttons follow active Material You colors (#2603) (5c5c6c29)\n* chore: Release v3.13.0-dev.3 [skip ci] (b83a4094)\n* chore(translations): Update translations from Crowdin (adac2b55)\n* perf(Twitter): Recycle NewX bookmark folder list views and index post folders (ccd67d86)\n* feat(Twitter): Redirect NewX gallery viewer Save button downloads (fee93e96)\n* feat(Twitter): Add NewX support for X 12.53.0 (#2600) (fe53540e)\n* chore: Release v3.13.0-dev.2.mount.16 [skip ci] (5f68b196)\n",
+  "download_url": "https://github.com/juanmacasado/piko/releases/download/v3.13.0-dev.3.mount.17/patches-3.13.0-dev.3.mount.17.mpp",
   "signature_download_url": "",
-  "version": "3.13.0-dev.2.mount.16"
+  "version": "3.13.0-dev.3.mount.17"
 }
