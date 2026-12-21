@@ -161,6 +161,10 @@ public class Pref {
         return viewDmAnonymously || allGhostModes;
     }
 
+    public static boolean openReelsOnFollowing() {
+        return SettingsStatus.openReelsOnFollowing && SharedPref.getBooleanPref(Settings.OPEN_REELS_ON_FOLLOWING);
+    }
+
     public static boolean resumeReelsAfterScrolling() {
         return SharedPref.getBooleanPref(Settings.RESUME_REELS_AFTER_SCROLLING);
     }
@@ -199,6 +203,10 @@ public class Pref {
 
     public static boolean hideFeedPosts() {
         return SharedPref.getBooleanPref(Settings.HIDE_FEED_POSTS) && SettingsStatus.hideFeedPosts;
+    }
+
+    public static boolean disableFeedAutoRefresh() {
+        return SettingsStatus.disableFeedAutoRefresh && SharedPref.getBooleanPref(Settings.DISABLE_FEED_AUTO_REFRESH);
     }
 
     public static boolean hideStoriesTray() {
@@ -372,9 +380,26 @@ public class Pref {
         return lockable(Settings.HIDE_GROUP_CREATION_BUTTON_ON_SHARESHEET);
     }
 
-       public static boolean showReelsFollowButton(boolean original) {
-        boolean hide = lockable(Settings.HIDE_REELS_FOLLOW_BUTTON) && SettingsStatus.hideReelsFollowButton;
-        return original && !hide;
+    private static boolean isFollowButtonHidden(String location) {
+        if (!SettingsStatus.hideFollowButton) return false;
+
+        if ("reels".equals(location) && FocusLock.isForced(Settings.HIDE_REELS_FOLLOW_BUTTON)) {
+            return true;
+        }
+
+        return Settings.HIDE_FOLLOW_BUTTON_SURFACES.selectedLocations().contains(location);
+    }
+
+    public static boolean showFeedFollowButton(boolean original) {
+        return original && !isFollowButtonHidden("posts");
+    }
+
+    public static boolean showReelsFollowButton(boolean original) {
+        return original && !isFollowButtonHidden("reels");
+    }
+
+    public static int storyFollowButtonState(int original) {
+        return isFollowButtonHidden("stories") ? 0 : original;
     }
 
     public static boolean enableDevOptions() {
@@ -408,10 +433,6 @@ public class Pref {
 
     public static boolean loopStory() {
         return SharedPref.getBooleanPref(Settings.LOOP_STORY);
-    }
-
-    public static int storyFollowButtonState(int original) {
-        return SharedPref.getBooleanPref(Settings.HIDE_STORY_FOLLOW_BUTTON) ? 0 : original;
     }
 
     public static boolean viewStoryMentions() {

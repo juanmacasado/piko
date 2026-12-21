@@ -122,12 +122,11 @@ public class SettingsStatus {
     }
     public static boolean customiseStoryRingSize = false;
     public static void customiseStoryRingSize() { customiseStoryRingSize = true; }
-    public static boolean hideStoryFollowButton = false;
-    public static void hideStoryFollowButton() {
-        hideStoryFollowButton = true;
-    }
+
     public static boolean storySection() {
-        return (customiseStoryTimestamp || viewStoryMentions || disableStoryFlipping || disableStorySwipeUpReply || loopStory || customiseStoryRingSize || hideStoryFollowButton);
+        return customiseStoryTimestamp || viewStoryMentions
+                || disableStoryFlipping || disableStorySwipeUpReply
+                || loopStory || customiseStoryRingSize;
     }
 
     //Links section.
@@ -180,6 +179,10 @@ public class SettingsStatus {
     public static void hideFeedPosts() {
         hideFeedPosts = true;
     }
+    public static boolean disableFeedAutoRefresh = false;
+    public static void disableFeedAutoRefresh() {
+        disableFeedAutoRefresh = true;
+    }
     public static boolean hideGroupCreationOnSharesheet = false;
     public static void hideGroupCreationOnSharesheet() {
         hideGroupCreationOnSharesheet = true;
@@ -203,10 +206,12 @@ public class SettingsStatus {
     public static void disableDoubleTapLike() {
         disableDoubleTapLike = true;
     }
-    public static boolean hideReelsFollowButton = false;
-    public static void hideReelsFollowButton() {
-        hideReelsFollowButton = true;
+
+    public static boolean hideFollowButton = false;
+    public static void hideFollowButton() {
+        hideFollowButton = true;
     }
+
     public static boolean disableDiscoverPeople = false;
     public static void disableDiscoverPeople() {
         disableDiscoverPeople = true;
@@ -236,6 +241,8 @@ public class SettingsStatus {
     public static void followBackIndicator() { followBackIndicator = true; }
     public static boolean followListNonFollowerBadge = false;
     public static void followListNonFollowerBadge() { followListNonFollowerBadge = true; }
+    public static boolean openReelsOnFollowing = false;
+    public static void openReelsOnFollowing() { openReelsOnFollowing = true; }
     public static boolean resumeReelsAfterScrolling = false;
     public static void resumeReelsAfterScrolling() { resumeReelsAfterScrolling = true; }
     public static boolean hideReelsCommentBar = false;
@@ -273,6 +280,9 @@ public class SettingsStatus {
     public static boolean postsSection() {
         return moreOptionsOnPost || improveImageViewing || copyCommentButton
                 || copyMediaCommentButton || saveMediaCommentButton;
+    }
+    public static boolean reelsSection() {
+        return openReelsOnFollowing || resumeReelsAfterScrolling || hideReelsCommentBar;
     }
 
     //Font section.
@@ -341,6 +351,7 @@ public class SettingsStatus {
         PATCH_STATUS_BY_TITLE.put(str("piko_hide_likes"), SettingsStatus.hideLikes);
         PATCH_STATUS_BY_TITLE.put(str("piko_hide_share_button"), SettingsStatus.hideShareButton);
         PATCH_STATUS_BY_TITLE.put(str("piko_improve_image_viewing"), SettingsStatus.improveImageViewing);
+        PATCH_STATUS_BY_TITLE.put(str("piko_open_reels_on_following"), SettingsStatus.openReelsOnFollowing);
         PATCH_STATUS_BY_TITLE.put(str("piko_resume_reels_after_scrolling"), SettingsStatus.resumeReelsAfterScrolling);
         PATCH_STATUS_BY_TITLE.put(str("piko_hide_reels_comment_bar"), SettingsStatus.hideReelsCommentBar);
         PATCH_STATUS_BY_TITLE.put(str("piko_unlimited_replays"), SettingsStatus.unlimitedReplaysOnEphemeralMedia);
@@ -351,7 +362,6 @@ public class SettingsStatus {
         PATCH_STATUS_BY_TITLE.put(str("piko_disable_story_flipping"), SettingsStatus.disableStoryFlipping);
         PATCH_STATUS_BY_TITLE.put(str("piko_disable_story_swipe_up_reply"), SettingsStatus.disableStorySwipeUpReply);
         PATCH_STATUS_BY_TITLE.put(str("piko_loop_story"), SettingsStatus.loopStory);
-        PATCH_STATUS_BY_TITLE.put(str("piko_hide_story_follow_button"), SettingsStatus.hideStoryFollowButton);
         PATCH_STATUS_BY_TITLE.put(str("piko_view_story_mentions"), SettingsStatus.viewStoryMentions);
         PATCH_STATUS_BY_TITLE.put(str("piko_follow_back_indicator"), SettingsStatus.followBackIndicator);
         PATCH_STATUS_BY_TITLE.put(str("piko_disable_discover_people"), SettingsStatus.disableDiscoverPeople);
@@ -364,9 +374,10 @@ public class SettingsStatus {
 
         PATCH_STATUS_BY_TITLE.put(str("piko_disable_double_tap_to_like"), SettingsStatus.disableDoubleTapLike);
         PATCH_STATUS_BY_TITLE.put(str("piko_hide_group_creation_button_on_sharesheet"), SettingsStatus.hideGroupCreationOnSharesheet);
-        PATCH_STATUS_BY_TITLE.put(str("piko_hide_reels_follow_button"), SettingsStatus.hideReelsFollowButton);
+        PATCH_STATUS_BY_TITLE.put(str("piko_hide_follow_button"), SettingsStatus.hideFollowButton);
         PATCH_STATUS_BY_TITLE.put(str("piko_limit_following_feed"), SettingsStatus.limitFollowingFeed);
         PATCH_STATUS_BY_TITLE.put(str("piko_hide_feed_posts"), SettingsStatus.hideFeedPosts);
+        PATCH_STATUS_BY_TITLE.put(str("piko_disable_feed_auto_refresh"), SettingsStatus.disableFeedAutoRefresh);
         PATCH_STATUS_BY_TITLE.put(str("piko_hide_notes_tray"), SettingsStatus.hideNotesTray);
         PATCH_STATUS_BY_TITLE.put(str("piko_hide_stories_tray"), SettingsStatus.hideStoriesTray);
         PATCH_STATUS_BY_TITLE.put(str("piko_hide_hidden_requests"), SettingsStatus.hideHiddenRequests);

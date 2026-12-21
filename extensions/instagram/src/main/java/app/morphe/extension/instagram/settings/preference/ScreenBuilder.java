@@ -237,6 +237,10 @@ public class ScreenBuilder {
     }
 
     private void buildReelsSection() {
+        if (SettingsStatus.openReelsOnFollowing) {
+            screen.addPreference(helper.switchPreference(
+                    str("piko_open_reels_on_following"), "", Settings.OPEN_REELS_ON_FOLLOWING));
+        }
         if (SettingsStatus.resumeReelsAfterScrolling) {
             screen.addPreference(helper.switchPreference(
                     str("piko_resume_reels_after_scrolling"),
@@ -345,12 +349,6 @@ public class ScreenBuilder {
     private void buildStorySection() {
         if (!SettingsStatus.storySection()) return;
 
-        if (SettingsStatus.hideStoryFollowButton) {
-            screen.addPreference(helper.switchPreference(
-                    str("piko_hide_story_follow_button"),
-                    str("piko_hide_story_follow_button_desc"),
-                    Settings.HIDE_STORY_FOLLOW_BUTTON));
-        }
         if (SettingsStatus.viewStoryMentions) {
             screen.addPreference(helper.switchPreference(
                     str("piko_view_story_mentions"), "", Settings.VIEW_STORY_MENTIONS));
