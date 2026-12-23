@@ -38,13 +38,23 @@ to `HOSTED` in the script.
 
 ## Updating from upstream
 
-[`sync-upstream.yml`](.github/workflows/sync-upstream.yml) merges upstream `dev` into `main` every
-day and starts a release when anything changed. It fails, and GitHub sends a notification, when:
+Two scheduled workflows run every day:
 
-- the merge conflicts, usually because upstream changed a line the fork also changed;
-- upstream changed a workflow file, which `GITHUB_TOKEN` is not allowed to push.
+1. The library fork's [`sync-upstream.yml`](https://github.com/juanmacasado/piko-patches-library/blob/mount/.github/workflows/sync-upstream.yml)
+   merges the latest upstream library release into `mount`.
+2. This repository's [`sync-upstream.yml`](.github/workflows/sync-upstream.yml) merges upstream `dev`
+   into `main`, moves the submodule to the library version upstream asks for in
+   `gradle/libs.versions.toml`, and starts a release. If the library fork does not have that
+   version yet, it merges nothing and tries again the next day.
 
-Then merge by hand:
+Changes to upstream's own workflows are left out, as they are disabled here.
+
+Either one fails, and GitHub sends a notification, when the merge conflicts, usually because
+upstream changed a line the fork also changed. To keep that rare, the fork leaves upstream's lines
+as they are where it can: its bundle identity is a separate block at the end of
+`patches/build.gradle.kts`, and its list of changes is in `MODIFICATIONS.md` instead of `NOTICE`.
+
+To merge by hand:
 
 ```bash
 git remote add upstream https://github.com/crimera/piko.git   # once
@@ -56,14 +66,11 @@ git merge upstream/dev
 git push origin main
 ```
 
-The library is not merged automatically. When upstream Piko starts requiring a newer
-Piko Patches Library, merge upstream into the library fork's `mount` branch and move the
-submodule:
+And for the library, before the above if upstream asks for a newer version:
 
 ```bash
 cd piko-patches-library-lib
 git remote add upstream https://github.com/crimera/piko-patches-library.git   # once
-git fetch upstream dev && git merge upstream/dev && git push origin mount
+git switch mount && git fetch upstream dev && git merge upstream/dev && git push origin mount
 cd .. && git add piko-patches-library-lib && git commit -m "build: Update the forked library"
-git push origin main
 ```

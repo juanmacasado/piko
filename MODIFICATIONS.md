@@ -29,4 +29,11 @@ kept exactly as upstream ships it.
   changes to NOTICE merge without conflicts.
 - The release check only flags explicit intents for extension classes, not intents for other apps.
 
+## 2026-12-23
+
+- The bundle's identity is set in a separate block at the end of `patches/build.gradle.kts`, leaving
+  upstream's block unchanged.
+- The daily sync also moves the forked library to the version upstream asks for, and leaves out
+  changes to upstream's workflows.
+
 The full list of changes is in the git history of the fork.

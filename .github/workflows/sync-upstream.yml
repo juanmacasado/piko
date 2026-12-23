@@ -1,8 +1,11 @@
 # Fork-only: merges upstream Piko's dev branch into main and releases the result.
 #
+# The merge also moves the piko-patches-library-lib submodule to the library version upstream asks
+# for. The library fork merges its own upstream daily; until it has that version, nothing is
+# merged here and the next run tries again.
+#
 # A merge that conflicts is aborted and the run fails, so GitHub notifies the owner; such a merge
-# is resolved by hand (see "Updating from upstream" in FORK.md). A merge that changes
-# upstream's workflow files cannot be pushed with GITHUB_TOKEN either and also fails.
+# is resolved by hand (see "Updating from upstream" in FORK.md).
 
 name: Sync upstream
 
@@ -32,6 +35,7 @@ jobs:
       - name: Merge
         id: merge
         run: |
+          echo "merged=false" >> "$GITHUB_OUTPUT"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # .gitattributes marks the files the fork regenerates itself as merge=ours.
@@ -40,10 +44,9 @@ jobs:
           git fetch --no-tags upstream dev
           if git merge-base --is-ancestor upstream/dev HEAD; then
             echo "Already up to date with upstream dev"
-            echo "merged=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          if ! git merge --no-edit -m "chore: Merge upstream dev $(git rev-parse --short upstream/dev)" upstream/dev; then
+          if ! git merge --no-ff --no-commit upstream/dev; then
             {
               echo "### Merging upstream dev conflicts"
               echo
@@ -52,6 +55,29 @@ jobs:
             git merge --abort
             exit 1
           fi
+
+          # Upstream's workflows need its secrets and are disabled here, and GITHUB_TOKEN may not
+          # change workflow files, so the fork keeps the ones it has.
+          git rm -rq --cached .github/workflows
+          git checkout HEAD -- .github/workflows
+
+          module=piko-patches-library-lib
+          required="$(sed -n 's/^piko-library *= *"\(.*\)".*/\1/p' gradle/libs.versions.toml)"
+          git clone -q --branch mount "$(git config -f .gitmodules "submodule.$module.url")" "$RUNNER_TEMP/library"
+          if ! library="$(.github/scripts/select_library.sh "$RUNNER_TEMP/library" HEAD "$required")"; then
+            git merge --abort
+            # The library fork reports its own failed merges; this only catches one left unresolved.
+            asked="$(git log -1 --format=%ct upstream/dev -- gradle/libs.versions.toml)"
+            if [ $(( $(date +%s) - asked )) -gt $(( 3 * 86400 )) ]; then
+              echo "::error::The library fork still has no version $required. See its Sync upstream runs."
+              exit 1
+            fi
+            echo "::warning::Waiting for the library fork to merge version $required"
+            exit 0
+          fi
+          git update-index --cacheinfo "160000,$library,$module"
+
+          git commit -m "chore: Merge upstream dev $(git rev-parse --short upstream/dev)"
           git push origin HEAD:main
           echo "merged=true" >> "$GITHUB_OUTPUT"
 
