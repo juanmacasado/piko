@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-25T12:15:48",
-  "description": "## Piko Mount 3.13.0-mount.22\n\nUnofficial fork of [crimera/piko](https://github.com/crimera/piko) with mount (root) install support for the NewX patches.\nBased on upstream `dev` at Piko 3.13.0 ([upstream changelog](https://github.com/crimera/piko/blob/dev/CHANGELOG.md)).\n\n### Changes since v3.13.0-mount.21\n\n* chore: point shared library packages at piko-org (11598169)\n* chore: Release v3.13.0-mount.21 [skip ci] (2d0b5584)\n",
-  "download_url": "https://github.com/juanmacasado/piko/releases/download/v3.13.0-mount.22/patches-3.13.0-mount.22.mpp",
+  "created_at": "2026-12-27T11:52:10",
+  "description": "## Piko Mount 3.13.0-mount.23\n\nUnofficial fork of [crimera/piko](https://github.com/crimera/piko) with mount (root) install support for the NewX patches.\nBased on upstream `dev` at Piko 3.13.0 ([upstream changelog](https://github.com/crimera/piko/blob/dev/CHANGELOG.md)).\n\n### Changes since v3.13.0-mount.22\n\n* bump(NewX): Add support for 12.54.3-prod.01 (c0f16014)\n* chore: Release v3.13.0-mount.22 [skip ci] (dc30d413)\n",
+  "download_url": "https://github.com/juanmacasado/piko/releases/download/v3.13.0-mount.23/patches-3.13.0-mount.23.mpp",
   "signature_download_url": "",
-  "version": "3.13.0-mount.22"
+  "version": "3.13.0-mount.23"
 }
