@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-29T13:35:14",
-  "description": "## Piko Mount 3.14.0-dev.1.mount.24\n\nUnofficial fork of [crimera/piko](https://github.com/crimera/piko) with mount (root) install support for the NewX patches.\nBased on upstream `dev` at Piko 3.14.0-dev.1 ([upstream changelog](https://github.com/crimera/piko/blob/dev/CHANGELOG.md)).\n\n### Changes since v3.13.0-mount.23\n\n* perf(NewX): Eliminate delay and fade when returning to bookmark folders (f68f2fef)\n* fix(NewX): Return to the bookmark folder after closing a post opened from it (#2689) (1c712818)\n* fix(NewX): Morphe Manager requires Android 10 for NewX accidentally (25660176)\n* chore: Release v3.14.0-dev.1 [skip ci] (7cfaffc5)\n* fix(Twitter): Keep the NewX timeline in place when returning from a post (#2680) (a9ef667d)\n* fix(NewX): Install the crash handler in the main process (#2620) (9920d6f9)\n* fix(Twitter): Keep opened posts visible with NewX post filters (#2617) (68e7840e)\n* fix(Twitter): Open post links and notifications in the post on NewX (#2613) (38c7d465)\n* chore: Release v3.13.0-mount.23 [skip ci] (76a608fc)\n",
-  "download_url": "https://github.com/juanmacasado/piko/releases/download/v3.14.0-dev.1.mount.24/patches-3.14.0-dev.1.mount.24.mpp",
+  "created_at": "2026-12-30T12:54:52",
+  "description": "## Piko Mount 3.14.0-dev.1.mount.25\n\nUnofficial fork of [crimera/piko](https://github.com/crimera/piko) with mount (root) install support for the NewX patches.\nBased on upstream `dev` at Piko 3.14.0-dev.1 ([upstream changelog](https://github.com/crimera/piko/blob/dev/CHANGELOG.md)).\n\n### Changes since v3.14.0-dev.1.mount.24\n\n* fix(NewX): Remove server-issued tracking parameters from shared post links (c1ed2d66)\n* fix(NewX): Add Robolectric to the unit test classpath (#2696) (a3e5df3d)\n* chore: Release v3.14.0-dev.1.mount.24 [skip ci] (55cd3ece)\n",
+  "download_url": "https://github.com/juanmacasado/piko/releases/download/v3.14.0-dev.1.mount.25/patches-3.14.0-dev.1.mount.25.mpp",
   "signature_download_url": "",
-  "version": "3.14.0-dev.1.mount.24"
+  "version": "3.14.0-dev.1.mount.25"
 }
